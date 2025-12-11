@@ -21,6 +21,7 @@ import {
   Megaphone,
   Menu,
   School,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import NavLink from "./_components/nav-link";
@@ -36,7 +37,7 @@ export default function AppLayout({
     .map((n) => n[0])
     .join("");
 
-  const navItems = [
+  const navItems: { href: string; label: string; icon: LucideIcon }[] = [
     { href: "/dashboard", icon: Home, label: "Dashboard" },
     { href: "/grades", icon: GraduationCap, label: "Grades" },
     { href: "/attendance", icon: CalendarCheck, label: "Attendance" },
@@ -58,8 +59,10 @@ export default function AppLayout({
             </Link>
           </div>
           <nav className="flex-1 space-y-1 px-2 text-sm font-medium lg:px-4">
-            {navItems.map((item) => (
-              <NavLink key={item.href} {...item} />
+            {navItems.map(({ href, label, icon: Icon }) => (
+              <NavLink key={href} href={href} label={label}>
+                <Icon className="h-4 w-4" />
+              </NavLink>
             ))}
           </nav>
         </div>
@@ -86,8 +89,10 @@ export default function AppLayout({
                   <School className="h-6 w-6 text-primary" />
                   <span>MyScholars SMP</span>
                 </Link>
-                {navItems.map((item) => (
-                  <NavLink key={item.href} {...item} isMobile />
+                {navItems.map(({ href, label, icon: Icon }) => (
+                  <NavLink key={href} href={href} label={label} isMobile>
+                    <Icon className="h-5 w-5" />
+                  </NavLink>
                 ))}
               </nav>
             </SheetContent>

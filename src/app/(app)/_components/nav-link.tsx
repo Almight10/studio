@@ -1,21 +1,20 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 type NavLinkProps = {
   href: string;
-  icon: LucideIcon;
   label: string;
+  children: React.ReactNode;
   isMobile?: boolean;
 };
 
 export default function NavLink({
   href,
-  icon: Icon,
   label,
+  children,
   isMobile = false,
 }: NavLinkProps) {
   const pathname = usePathname();
@@ -30,7 +29,7 @@ export default function NavLink({
           isActive && "bg-muted text-foreground"
         )}
       >
-        <Icon className="h-5 w-5" />
+        {children}
         {label}
       </Link>
     );
@@ -44,7 +43,7 @@ export default function NavLink({
         isActive && "bg-primary/10 text-primary"
       )}
     >
-      <Icon className="h-4 w-4" />
+      {children}
       {label}
     </Link>
   );
